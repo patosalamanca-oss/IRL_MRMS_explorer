@@ -1,0 +1,24 @@
+{
+ "title": "IRL CRB3 simulation with MRMS rain, 2019-2026",
+ "model": "UMN HLM coupled runoff + routing, CRB3 runoff model, whole IRL network (45,976 links)",
+ "parameters": "best set of runs_v2/Exp13_TF (transfer functions calibrated at 5 USGS gauges, 2017-2022, on Q/mean(Q))",
+ "forcing": "MRMS MultiSensor QPE Pass2 hourly rain; HRRR daily-mean 2-m temperature",
+ "run": [
+  "2019-01-01",
+  "2026-12-08"
+ ],
+ "spinup": "2019 run once, its end states start the run",
+ "fit_period": {
+  "start": "2020-01-01",
+  "end": "2025-12-31"
+ },
+ "standardization": {
+  "standardize": "Z = Q_sim / mean_sim_hist",
+  "destandardize": "Q_corr = Z * mean_obs_hist",
+  "note": "only the 5 gauge links are corrected; other links are as simulated"
+ },
+ "observations": "USGS hourly; 2026 from github.com/nicolas998/Model_validation_tool and USGS NWIS (Turkey)",
+ "rain": "MRMS averaged over each link drainage basin (the rain the model received)",
+ "time": "UTC; a row labelled h is the mean over [h, h+1h)",
+ "created": "2026-12-15"
+}
